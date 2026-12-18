@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three is included and smaller sizes are outside the hypothesis. Permuting the family indices also permutes the multiplicity vectors and preserves both sums.",
+      "clause": "domain",
+      "conclusion": "The group variable in the conclusion is the same G as in the family binder, so the order bound concerns the ambient group.",
+      "definitions": "AddCommGroup presents the group additively, Finite supplies finiteness, and a function on Fin n encodes the paper's indexed family from zero through n minus one.",
+      "dependencies": "The domain uses finite types and additive commutative groups from Mathlib. The odd-order and cyclic Sylow restrictions belong to separate conjectures in Section 9.",
+      "hypotheses": "The domain uses the ambient group in Definition 1 and the size condition in Conjecture 23. It allows every finite abelian group before applying the separate isomorphism exclusion.",
+      "nonvacuity": "A finite cyclic group of order six supplies the size-three family (0, 1, 3), satisfying the group and size hypotheses and the UMS premise.",
+      "quantifiers": "The statement ranges over every natural n at least three, every finite abelian group G and each indexed family g of n group elements. This is equivalent to requiring the bound whenever G carries such a family.",
+      "scope_and_credit": "Section 9, printed page 10, is the source of this domain for Genkin's original gap conjecture. The open-status reference is tied to the December 1, 2026 arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the product has two factors. Its order is four, so the excluded group sits below the proposed lower bound of six.",
+      "clause": "exception",
+      "conclusion": "The exclusion selects the groups to which the same cardinality lower bound applies. It is independent of which indexed UMS family is chosen in G.",
+      "definitions": "Functions from Fin (n - 1) to ZMod 2 form the product of n−1 cyclic groups of order two under pointwise addition. The Lean equivalence preserves the additive group operations.",
+      "dependencies": "The product and additive equivalence express the exclusion directly. Theorem 3 identifies the equality case of the prior minimum-order bound.",
+      "hypotheses": "The excluded class is precisely the elementary abelian group of order 2^(n−1). Elementary abelian groups of higher rank stay within the domain if they carry a UMS family of size n.",
+      "nonvacuity": "Zero together with a basis in the excluded group gives UMS. The weighted-sum equation forces odd basis multiplicities and the total n forces each of them to be one. The family (0, 1, 3) in the cyclic group of order six shows that the remaining domain has witnesses.",
+      "quantifiers": "Nonempty asserts the existence of at least one additive equivalence. Its negation excludes the isomorphism class of the specified product for each size n and group G.",
+      "scope_and_credit": "Inal's Theorem 3 gives the lower bound 2^(n−1) and characterizes equality by this group and a basis of differences from the first family element. Genkin gives an independent proof and cites another proof by Levinstein. These results establish the minimum and motivate the question about the next possible order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and repeated selections are expressible. Equal entries at distinct indices would allow replacing the two unit counts by two and zero while preserving both sums, so UMS itself enforces distinct entries.",
+      "clause": "ums",
+      "conclusion": "The equality of functions says each count is one, by evaluation in one direction and function extensionality in the other. The only sum tested for uniqueness is the sum of the family taken once each.",
+      "definitions": "The first sum counts the total selected entries with multiplicity. The second uses repeated group addition and is compared with the sum of the indexed family taken once each.",
+      "dependencies": "The inline UMS condition uses sums over Fin n and natural scalar multiplication in the additive group. Definition 1 specifies the condition in the paper.",
+      "hypotheses": "Both equations must hold for a multiplicity vector before the uniqueness condition applies. The all-ones vector itself satisfies both equations for every g.",
+      "nonvacuity": "For (0, 1, 3) modulo six, zero copies of three give residues zero through three, two copies give zero or one, and three copies give three. With one copy of three only one copy of one reaches residue four, forcing the remaining count at zero to be one.",
+      "quantifiers": "The premise checks every function from Fin n to ℕ. This is the full set of nonnegative integer multiplicity vectors, including counts of zero.",
+      "scope_and_credit": "Definition 1 on printed page 1 attributes UMS to Fonollosa references [1] and [2]. Reference [1] also supplies the separate cyclic minimum-modulus Conjecture 2. The administrative citations correctly treat both references as background for the gap conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula gives six at n = 3, twelve at n = 4 and ninety-six at n = 7. Table 1 reports the gap through n = 7, and Corollary 18 states the size-seven result.",
+      "clause": "bound",
+      "conclusion": "Writing 3 * 2 ^ (n - 2) ≤ Nat.card G gives the source comparison |G| ≥ 3 · 2^(n−2), with equality allowed. The paper discusses attainment immediately after the conjecture.",
+      "definitions": "Nat.card G counts the elements of the finite group. The expression uses natural multiplication by three and a power of two with exponent n−2.",
+      "dependencies": "Lemma 9 and Theorem 3 reduce a minimal counterexample to one with no pairwise difference of order two. Sun16z [12] obtains the minimum of 3 · 2^(n−2) and 2^(n−1) + 2(n−1) outside the excluded class, sufficient through n = 5. Genkin reports Hsieh [6] as announcing a Lean proof through n = 6 and partial results for all n.",
+      "hypotheses": "The comparison is the consequent of the size condition, finite additive abelian group context, isomorphism exclusion and UMS premise. Both neighboring conjectures have their own group hypotheses.",
+      "nonvacuity": "Section 9 gives equality for (ℤ/2ℤ)^(n−3) × ℤ/6ℤ. Gluing size-two families onto the size-three family in ℤ/6ℤ raises family size by one for each factor. For n at least four the resulting group is even and its Sylow 2-subgroup contains at least two independent elements of order two.",
+      "quantifiers": "The bound is asserted for every n, group and family satisfying the preceding conditions, with the same n occurring in both the family size and the exponent.",
+      "scope_and_credit": "The original-conjecture reference attributes Conjecture 23 to Vadim Genkin. The open-as-of reference is dated 2026-12-01 and locates the statement and the paragraph following it. Fonollosa [1, 2], Sun16z [12] (version 1.2.0) and Hsieh [6] (version 2.1.0 of [12]) have unassigned roles as background or partial-result references. A written-proof or prior-solution role for the full conjecture would require evidence beyond these results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e15fa90dbfd6fc4e5afdaa58b6952b501e3267cc8041d94c7a25fbe0e85f0d0b",
+  "repository": "lean4human/L4H-20261218-023836-3552-OrderGapForUniqueMultisetSumsInFiniteAbelianGroups",
+  "reviewer_operation": "site-review-ygGuuq8I3sBZIvBjxUqvDFBf_Lt9dSxKEYmVghHS9nY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both frozen URLs identify source commit 4d7ec81f8fd527dc32dab1ad35fa75abb6e94632 and the review and reference records agree on revision 1. The SHA-256 of the supplied Target.lean bytes equals the frozen digest 18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a. The commit attribution comes from the supplied context and its pinned URLs. The four literal anchor pairs cover every binder and premise of the original statement and Definition 1, and the complete conclusion. Section 9 separates the gap from the odd-order and cyclic Sylow conjectures and leaves the arbitrary-size bound open in this version. The English and Simplified Chinese readings give the same motivation, construction, small-case status and credit. The bilingual reference locators agree on the source and scope of each cited result.",
+  "source_digest": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8",
+  "target_id": "proposition"
+}

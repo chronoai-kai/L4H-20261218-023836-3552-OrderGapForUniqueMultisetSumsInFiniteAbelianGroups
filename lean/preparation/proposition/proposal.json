@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$, and let $G$ be a finite abelian group carrying a family of $n$ elements",
+      "id": "domain",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n →\n    ∀ (G : Type) [AddCommGroup G] [Finite G] (g : Fin n → G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $G$ is not isomorphic as an additive group to $(\\mathbb Z/2\\mathbb Z)^{n-1}$",
+      "id": "exception",
+      "lean_fragment": "¬ Nonempty (G ≃+ (Fin (n - 1) → ZMod 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As in Definition 1, the family has unique multiset sums if for every vector of nonnegative integer multiplicities $(k_i)_{i=0}^{n-1}$, the conditions\n$$\n\\sum_{i=0}^{n-1} k_i=n\n\\quad\\text{and}\\quad\n\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i\n$$\nimply $k_i=1$ for every $i$.",
+      "id": "ums",
+      "lean_fragment": "(∀ k : Fin n → ℕ,\n        (∑ i : Fin n, k i) = n →\n        (∑ i : Fin n, k i • g i) = (∑ i : Fin n, g i) →\n        k = (fun _ => 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|G|\\ge 3\\cdot 2^{n-2}.\n$$",
+      "id": "bound",
+      "lean_fragment": "3 * 2 ^ (n - 2) ≤ Nat.card G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
+  "reading": {
+    "en": {
+      "contribution": "Genkin gives a construction that attains the proposed second-smallest order for every family size covered by the conjecture. The paper establishes the gap for family sizes three through seven. The lower bound for arbitrary sizes remains conjectural in this version.",
+      "credit": "Vadim Genkin proposed the gap conjecture. J. A. R. Fonollosa introduced unique multiset sums. M. Inal proved the general minimum and characterized equality, and S. Levinstein gave another proof. Genkin cites a partial bound by Sun16z and reports that C. H. Hsieh announced a Lean proof through family size six and partial results for general sizes.",
+      "motivation": "A family with unique multiset sums lets a Fourier transform extract the coefficient that equals a matrix permanent. The group order determines the length of the transform. The conjecture asks what group order comes next after the known minimum.",
+      "statement": "Let $n\\ge 3$, and let $G$ be a finite abelian group carrying a family of $n$ elements with unique multiset sums. If $G$ is not isomorphic as an additive group to $(\\mathbb Z/2\\mathbb Z)^{n-1}$, then\n$$\n|G|\\ge 3\\cdot 2^{n-2}.\n$$",
+      "title": "The order gap for unique multiset sums in finite abelian groups"
+    },
+    "zh": {
+      "contribution": "对于猜想涵盖的每一种元素族大小，Genkin 都给出了达到猜想中第二小群阶的构造。论文确认了元素族大小从三到七时的阶数间隙。对任意元素族大小的下界在此版本中仍是猜想。",
+      "credit": "Vadim Genkin 提出了阶数间隙猜想。J. A. R. Fonollosa 引入了唯一多重集和。M. Inal 证明了普遍的最小群阶并刻画了等号成立的情形，S. Levinstein 给出了另一种证明。Genkin 引用了 Sun16z 的部分下界，并记载 C. H. Hsieh 宣布了元素族大小不超过六时的 Lean 证明，以及一般规模下的部分结果。",
+      "motivation": "具有唯一多重集和的元素族可用于通过傅里叶变换提取等于矩阵积和式的系数。群的阶决定变换的长度。已知最小群阶后，这个猜想问的是下一种可能的群阶是多少。",
+      "statement": "设 $n\\ge 3$，有限交换群 $G$ 中有一个由 $n$ 个元素组成的唯一多重集和族。若 $G$ 作为加法群不同构于 $(\\mathbb Z/2\\mathbb Z)^{n-1}$，则\n$$\n|G|\\ge 3\\cdot 2^{n-2}.\n$$",
+      "title": "有限交换群中唯一多重集和的阶间隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-023836-3552-OrderGapForUniqueMultisetSumsInFiniteAbelianGroups",
+  "review_scope": {
+    "boundary_cases": "At n = 3 the bound is six and the excluded group has order four. The premise makes both natural-number subtractions exact throughout the range. Individual multiplicities can be zero, and the group exclusion applies specifically to rank n−1.",
+    "correspondence": {
+      "conclusion": "The target compares the natural number 3 * 2 ^ (n - 2) to the cardinality of the underlying group using ≤, giving the source's inclusive lower bound.",
+      "correspondence": "A paper family gives a function on Fin n and conversely. Nonnegative integer vectors are the natural-number functions on these indices, and equality with the constant-one function is equivalent to pointwise equality with one. The finite product of cyclic groups of order two is the additive group of functions Fin (n - 1) → ZMod 2. An additive isomorphism preserves both the UMS equations and group order.",
+      "definitions": "Definition 1 on printed page 1 singles out the all-ones multiplicity vector. The target quantifies over natural counts on the same finite index set and uses natural scalar multiplication for repeated addition in G.",
+      "hypotheses": "The source and target take n at least three and an indexed family in a finite additive abelian group. The UMS condition and the exclusion of the elementary abelian group of rank n−1 are separate premises.",
+      "reviewer": "site-review-ygGuuq8I3sBZIvBjxUqvDFBf_Lt9dSxKEYmVghHS9nY",
+      "scope": "The target is Conjecture 23 alone. Conjecture 22 assumes odd order and gives the lower bound 2^n−1 with an equality example. Conjecture 24 assumes a cyclic Sylow 2-subgroup and gives the lower bound 2^n − 2^(⌊log₂ n⌋). The gap conjecture has neither of those hypotheses and takes neither conjecture as a premise. For n at least four the sharpness construction for the gap is even and has a noncyclic Sylow 2-subgroup.",
+      "source_statement": "Genkin's arXiv:2612.19109v1 states Conjecture 23 (gap) in Section 9, printed page 10. For n at least three, a finite abelian group carrying a UMS family of size n has order at least 3 · 2^(n−2) provided the group is outside the additive isomorphism class of (ℤ/2ℤ)^(n−1)."
+    },
+    "dependencies": "The target uses Mathlib's finite indices, sums, additive groups, additive equivalences, ZMod and natural cardinality. It states UMS directly. Theorem 3, Lemma 9, the gluing construction and the partial results provide prior evidence or context for Section 9. Conjectures 22 and 24 supply no target hypotheses.",
+    "domains": "The size and multiplicities are natural numbers, the indices have exactly n elements, and the sums of multiples take values in the finite additive abelian group. Finite groups can be transported to finite ordinal representatives, so the universe of G imposes no restriction on isomorphism classes.",
+    "nonvacuity": "For n = 3 in ℤ/6ℤ the family (0, 1, 3) has sum four. With total multiplicity three, the only way for the weighted sum to equal four modulo six is to take the entry three once and the entry one once, leaving one copy of zero. This nonexcluded group attains equality. The paper gives (ℤ/2ℤ)^(n−3) × ℤ/6ℤ for all n at least three, using gluing.",
+    "preparer": "site-publication-4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
+    "reviewer": "site-review-ygGuuq8I3sBZIvBjxUqvDFBf_Lt9dSxKEYmVghHS9nY",
+    "source_sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8",
+    "target_digest": "18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vadim Genkin"
+    ],
+    "locator": "Section 9, Conjecture 23 (gap), printed page 10. Definition 1, printed page 1.",
+    "path": "README.md",
+    "prior_credit": "J. A. R. Fonollosa introduced the unique multiset sum condition. M. Inal established the general minimum order, and S. Levinstein and Vadim Genkin gave independent proofs. Genkin gives the sharpness construction and reports the small cases. Sun16z and C. H. Hsieh provide partial results cited by Genkin.\n\nJ. A. R. Fonollosa 引入唯一多重集和条件。M. Inal 确定一般最小群阶，S. Levinstein 和 Vadim Genkin 分别给出独立证明。Genkin 给出了达到猜想下界的构造，并报告了小规模情形。Sun16z 与 C. H. Hsieh 给出了 Genkin 所引的部分结果。",
+    "revision": "4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
+    "sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8"
+  },
+  "source_digest": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8",
+  "sources": {
+    "README.md": {
+      "sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n →\n    ∀ (G : Type) [AddCommGroup G] [Finite G] (g : Fin n → G),\n      ¬ Nonempty (G ≃+ (Fin (n - 1) → ZMod 2)) →\n      (∀ k : Fin n → ℕ,\n        (∑ i : Fin n, k i) = n →\n        (∑ i : Fin n, k i • g i) = (∑ i : Fin n, g i) →\n        k = (fun _ => 1)) →\n      3 * 2 ^ (n - 2) ≤ Nat.card G\n",
+    "state": "preparing",
+    "target_digest": "18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a"
+  },
+  "target_id": "proposition"
+}
