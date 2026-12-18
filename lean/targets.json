@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a",
-      "source": {
-        "revision": "4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
-        "path": "README.md",
-        "sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8",
-        "authors": [
-          "Vadim Genkin"
-        ],
-        "locator": "Section 9, Conjecture 23 (gap), printed page 10. Definition 1, printed page 1.",
-        "prior_credit": "J. A. R. Fonollosa introduced the unique multiset sum condition. M. Inal established the general minimum order, and S. Levinstein and Vadim Genkin gave independent proofs. Genkin gives the sharpness construction and reports the small cases. Sun16z and C. H. Hsieh provide partial results cited by Genkin.\n\nJ. A. R. Fonollosa 引入唯一多重集和条件。M. Inal 确定一般最小群阶，S. Levinstein 和 Vadim Genkin 分别给出独立证明。Genkin 给出了达到猜想下界的构造，并报告了小规模情形。Sun16z 与 C. H. Hsieh 给出了 Genkin 所引的部分结果。"
-      },
       "reading": {
         "en": {
           "statement": "Let $n\\ge 3$, and let $G$ be a finite abelian group carrying a family of $n$ elements with unique multiset sums. If $G$ is not isomorphic as an additive group to $(\\mathbb Z/2\\mathbb Z)^{n-1}$, then\n$$\n|G|\\ge 3\\cdot 2^{n-2}.\n$$",
@@ -35,7 +23,43 @@
           "title": "有限交换群中唯一多重集和的阶间隙",
           "value": "该猜想给出定理 3 所确定的最小群阶之外的候选次小群阶。Lean 表述明确写出排除的加法群同构类和定义 1 的重数条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 3 the bound is six and the excluded group has order four. The premise makes both natural-number subtractions exact throughout the range. Individual multiplicities can be zero, and the group exclusion applies specifically to rank n−1.",
+        "correspondence": {
+          "conclusion": "The target compares the natural number 3 * 2 ^ (n - 2) to the cardinality of the underlying group using ≤, giving the source's inclusive lower bound.",
+          "correspondence": "A paper family gives a function on Fin n and conversely. Nonnegative integer vectors are the natural-number functions on these indices, and equality with the constant-one function is equivalent to pointwise equality with one. The finite product of cyclic groups of order two is the additive group of functions Fin (n - 1) → ZMod 2. An additive isomorphism preserves both the UMS equations and group order.",
+          "definitions": "Definition 1 on printed page 1 singles out the all-ones multiplicity vector. The target quantifies over natural counts on the same finite index set and uses natural scalar multiplication for repeated addition in G.",
+          "hypotheses": "The source and target take n at least three and an indexed family in a finite additive abelian group. The UMS condition and the exclusion of the elementary abelian group of rank n−1 are separate premises.",
+          "reviewer": "site-review-ygGuuq8I3sBZIvBjxUqvDFBf_Lt9dSxKEYmVghHS9nY",
+          "scope": "The target is Conjecture 23 alone. Conjecture 22 assumes odd order and gives the lower bound 2^n−1 with an equality example. Conjecture 24 assumes a cyclic Sylow 2-subgroup and gives the lower bound 2^n − 2^(⌊log₂ n⌋). The gap conjecture has neither of those hypotheses and takes neither conjecture as a premise. For n at least four the sharpness construction for the gap is even and has a noncyclic Sylow 2-subgroup.",
+          "source_statement": "Genkin's arXiv:2612.19109v1 states Conjecture 23 (gap) in Section 9, printed page 10. For n at least three, a finite abelian group carrying a UMS family of size n has order at least 3 · 2^(n−2) provided the group is outside the additive isomorphism class of (ℤ/2ℤ)^(n−1)."
+        },
+        "dependencies": "The target uses Mathlib's finite indices, sums, additive groups, additive equivalences, ZMod and natural cardinality. It states UMS directly. Theorem 3, Lemma 9, the gluing construction and the partial results provide prior evidence or context for Section 9. Conjectures 22 and 24 supply no target hypotheses.",
+        "domains": "The size and multiplicities are natural numbers, the indices have exactly n elements, and the sums of multiples take values in the finite additive abelian group. Finite groups can be transported to finite ordinal representatives, so the universe of G imposes no restriction on isomorphism classes.",
+        "evidence": {
+          "audit_sha256": "b33b647673566512f28720678079abccb3259646246b466afe1a6664cea6bbba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e15fa90dbfd6fc4e5afdaa58b6952b501e3267cc8041d94c7a25fbe0e85f0d0b"
+        },
+        "nonvacuity": "For n = 3 in ℤ/6ℤ the family (0, 1, 3) has sum four. With total multiplicity three, the only way for the weighted sum to equal four modulo six is to take the entry three once and the entry one once, leaving one copy of zero. This nonexcluded group attains equality. The paper gives (ℤ/2ℤ)^(n−3) × ℤ/6ℤ for all n at least three, using gluing.",
+        "preparer": "site-publication-4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
+        "reviewer": "site-review-ygGuuq8I3sBZIvBjxUqvDFBf_Lt9dSxKEYmVghHS9nY",
+        "source_sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8",
+        "target_digest": "18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a"
+      },
+      "source": {
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "Section 9, Conjecture 23 (gap), printed page 10. Definition 1, printed page 1.",
+        "path": "README.md",
+        "prior_credit": "J. A. R. Fonollosa introduced the unique multiset sum condition. M. Inal established the general minimum order, and S. Levinstein and Vadim Genkin gave independent proofs. Genkin gives the sharpness construction and reports the small cases. Sun16z and C. H. Hsieh provide partial results cited by Genkin.\n\nJ. A. R. Fonollosa 引入唯一多重集和条件。M. Inal 确定一般最小群阶，S. Levinstein 和 Vadim Genkin 分别给出独立证明。Genkin 给出了达到猜想下界的构造，并报告了小规模情形。Sun16z 与 C. H. Hsieh 给出了 Genkin 所引的部分结果。",
+        "revision": "4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
+        "sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8"
+      },
+      "state": "ready",
+      "target_digest": "18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a"
     }
   }
 }
