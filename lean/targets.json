@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-023836-3552-OrderGapForUniqueMultisetSumsInFiniteAbelianGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "18ac986dcbac748569497f97eba96e2277c42d2c463f1b7b04a09ea7ba36b06a",
+      "source": {
+        "revision": "4d7ec81f8fd527dc32dab1ad35fa75abb6e94632",
+        "path": "README.md",
+        "sha256": "05a14945ae200f525618b7b97ccdabb4150edbcdf368f55722950cd4ea5c4ff8",
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "Section 9, Conjecture 23 (gap), printed page 10. Definition 1, printed page 1.",
+        "prior_credit": "J. A. R. Fonollosa introduced the unique multiset sum condition. M. Inal established the general minimum order, and S. Levinstein and Vadim Genkin gave independent proofs. Genkin gives the sharpness construction and reports the small cases. Sun16z and C. H. Hsieh provide partial results cited by Genkin.\n\nJ. A. R. Fonollosa 引入唯一多重集和条件。M. Inal 确定一般最小群阶，S. Levinstein 和 Vadim Genkin 分别给出独立证明。Genkin 给出了达到猜想下界的构造，并报告了小规模情形。Sun16z 与 C. H. Hsieh 给出了 Genkin 所引的部分结果。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$, and let $G$ be a finite abelian group carrying a family of $n$ elements with unique multiset sums. If $G$ is not isomorphic as an additive group to $(\\mathbb Z/2\\mathbb Z)^{n-1}$, then\n$$\n|G|\\ge 3\\cdot 2^{n-2}.\n$$",
+          "title": "The order gap for unique multiset sums in finite abelian groups",
+          "value": "The conjecture proposes the next possible group order above the absolute minimum in Theorem 3. The Lean formulation identifies the excluded additive isomorphism class and states the multiplicity condition of Definition 1 explicitly."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 3$，有限交换群 $G$ 中有一个由 $n$ 个元素组成的唯一多重集和族。若 $G$ 作为加法群不同构于 $(\\mathbb Z/2\\mathbb Z)^{n-1}$，则\n$$\n|G|\\ge 3\\cdot 2^{n-2}.\n$$",
+          "title": "有限交换群中唯一多重集和的阶间隙",
+          "value": "该猜想给出定理 3 所确定的最小群阶之外的候选次小群阶。Lean 表述明确写出排除的加法群同构类和定义 1 的重数条件。"
+        }
+      }
+    }
+  }
 }
