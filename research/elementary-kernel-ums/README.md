@@ -20,3 +20,11 @@ lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"
 ~~~
 
 Lean 4.35.0 reports propext, Classical.choice and Quot.sound. Original contributions are licensed CC BY 4.0.
+
+## Lower bound from pair differences and the elements killed by two
+
+Let $G[2]=\{x\in G:2x=0\}$. For every UMS family of size $n$, Lean verifies $|G|+|G[2]|\ge n(n-1)+2$. Only reversed pairs with a difference of order two can share a nonzero ordered difference. Place one orientation in a separate copy of $G[2]$. Every ordered pair is then assigned a distinct element of $G\sqcup G[2]$, and zero is unused in each summand. [Pair-difference argument](https://github.com/lean4human/L4H-20261218-024109-3562-CyclicSylowTwoSubgroupUniqueMultisetSumBound/pull/3)
+
+If some element is outside $G[2]$, this subgroup has at most half the order of $G$. Its order also divides $|G|$ and is either one or even. These restrictions imply the frozen lower bound for sizes three and four in this case. The general exponential gap remains open.
+
+Build `PairDifferences` and `TorsionPairBound` against the frozen target using Lean 4.35.0, pinned Mathlib, `--trust=0` and warnings treated as errors. The new declarations use `propext`, `Classical.choice` and `Quot.sound`.
