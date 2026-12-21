@@ -28,3 +28,11 @@ Let $G[2]=\{x\in G:2x=0\}$. For every UMS family of size $n$, Lean verifies $|G|
 If some element is outside $G[2]$, this subgroup has at most half the order of $G$. Its order also divides $|G|$ and is either one or even. These restrictions imply the frozen lower bound for sizes three and four in this case. The general exponential gap remains open.
 
 Build `PairDifferences` and `TorsionPairBound` against the frozen target using Lean 4.35.0, pinned Mathlib, `--trust=0` and warnings treated as errors. The new declarations use `propext`, `Classical.choice` and `Quot.sound`.
+
+## Reduction controlled by the image of doubling
+
+The same iteration applies to any finite abelian quotient with kernel killed by two. For the exceptional group order, the homomorphism onto the image of doubling provides such a quotient. If an example has family size greater than the size of that image, two labels have the same double. Their difference is a nonzero involution, so the quotient step applies and the descended map keeps the same codomain and the same kernel condition.
+
+Lean verifies that an example at this exceptional order yields one with family size at most the larger of five and the original size of the doubling image. In the case of an elementary Sylow 2-subgroup, the image has order 23 and yields the earlier cutoff. For a cyclic factor of order sixteen with all remaining 2-primary factors of order two, the image has order 184, yielding a finite cutoff even though the initial rank is unrestricted.
+
+The discussion gives exclusions for doubling images of order at most 92. This reduction supplies a finite range for each fixed bound on the image order. The remaining ranges and the general conjecture are open. [Genkin's quotient lemma](https://arxiv.org/pdf/2612.19109v1) · [Doubling-image exclusions](https://github.com/lean4human/L4H-20261218-023836-3552-OrderGapForUniqueMultisetSumsInFiniteAbelianGroups/issues/3#issuecomment-7874614809)

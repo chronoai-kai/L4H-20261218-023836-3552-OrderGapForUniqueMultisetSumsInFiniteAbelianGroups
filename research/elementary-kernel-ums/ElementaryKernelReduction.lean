@@ -91,20 +91,20 @@ private theorem quotient_step {n : ℕ} {G H : Type} [AddCommGroup G] [Finite G]
     · have cardC : Nat.card C = 2 := (Nat.card_zmultiples z).trans order
       rw [← cardC, ← AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup]
 
-theorem reduce_elementary_kernel_boundary {H : Type} [AddCommGroup H] [Finite H]
-    (sizeH : Nat.card H = 23) (r : ℕ)
+theorem reduce_two_torsion_kernel_boundary {H : Type} [AddCommGroup H] [Finite H]
+    (r : ℕ)
     (G : Type) [AddCommGroup G] [Finite G]
     (q : G →+ H) (onto : Function.Surjective q)
     (kills : ∀ x, q x = 0 → (2 : ℕ) • x = 0)
     (g : Fin (r + 5) → G) (h : unique g) (size : Nat.card G = 23 * 2^r) :
-    ∃ r' ≤ r, r' ≤ 18 ∧
+    ∃ r' ≤ r, r' ≤ Nat.card H - 5 ∧
       ∃ (Q : Type) (_ : AddCommGroup Q) (_ : Finite Q) (q' : Q →+ H),
         Function.Surjective q' ∧ (∀ x, q' x = 0 → (2 : ℕ) • x = 0) ∧
         ∃ f : Fin (r' + 5) → Q, unique f ∧ Nat.card Q = 23 * 2^r' := by
   induction r generalizing G with
-  | zero => exact ⟨0, le_rfl, by decide, G, ‹_›, ‹_›, q, onto, kills, g, h, size⟩
+  | zero => exact ⟨0, le_rfl, Nat.zero_le _, G, ‹_›, ‹_›, q, onto, kills, g, h, size⟩
   | succ r ih =>
-    by_cases small : r + 1 ≤ 18
+    by_cases small : r + 1 ≤ Nat.card H - 5
     · exact ⟨r + 1, le_rfl, small, G, ‹_›, ‹_›, q, onto, kills, g, h, size⟩
     · have big : Nat.card H < (r+4)+2 := by omega
       obtain ⟨Q, group, finite, q', onto', kills', f, h', card⟩ :=
@@ -115,6 +115,36 @@ theorem reduce_elementary_kernel_boundary {H : Type} [AddCommGroup H] [Finite H]
       obtain ⟨r', le, small, rest⟩ := ih Q q' onto' kills' f h' size'
       exact ⟨r', le.trans (Nat.le_succ r), small, rest⟩
 
+theorem reduce_elementary_kernel_boundary {H : Type} [AddCommGroup H] [Finite H]
+    (sizeH : Nat.card H = 23) (r : ℕ)
+    (G : Type) [AddCommGroup G] [Finite G]
+    (q : G →+ H) (onto : Function.Surjective q)
+    (kills : ∀ x, q x = 0 → (2 : ℕ) • x = 0)
+    (g : Fin (r + 5) → G) (h : unique g) (size : Nat.card G = 23 * 2^r) :
+    ∃ r' ≤ r, r' ≤ 18 ∧
+      ∃ (Q : Type) (_ : AddCommGroup Q) (_ : Finite Q) (q' : Q →+ H),
+        Function.Surjective q' ∧ (∀ x, q' x = 0 → (2 : ℕ) • x = 0) ∧
+        ∃ f : Fin (r' + 5) → Q, unique f ∧ Nat.card Q = 23 * 2^r' := by
+  simpa [sizeH] using reduce_two_torsion_kernel_boundary r G q onto kills g h size
+
+/-- Taking the image of multiplication by two gives a bound without an
+elementary Sylow subgroup hypothesis. -/
+theorem reduce_double_image_boundary (r : ℕ) (G : Type) [AddCommGroup G] [Finite G]
+    (g : Fin (r + 5) → G) (h : unique g) (size : Nat.card G = 23 * 2^r) :
+    let doubled := nsmulAddMonoidHom (α := G) 2
+    ∃ r' ≤ r, r' ≤ Nat.card doubled.range - 5 ∧
+      ∃ (Q : Type) (_ : AddCommGroup Q) (_ : Finite Q) (q' : Q →+ doubled.range),
+        Function.Surjective q' ∧ (∀ x, q' x = 0 → (2 : ℕ) • x = 0) ∧
+        ∃ f : Fin (r' + 5) → Q, unique f ∧ Nat.card Q = 23 * 2^r' := by
+  let doubled := nsmulAddMonoidHom (α := G) 2
+  apply reduce_two_torsion_kernel_boundary r G doubled.rangeRestrict
+    doubled.rangeRestrict_surjective
+  · intro x hx
+    exact congrArg Subtype.val hx
+  · exact h
+  · exact size
+
 #print axioms reduce_elementary_kernel_boundary
+#print axioms reduce_double_image_boundary
 
 end GenkinUMS
